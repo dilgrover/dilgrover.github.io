@@ -4,7 +4,7 @@
 <title>Jarvis In My Car · Dhiren Grover</title>
 <meta name="description" content="How I put my own AI assistant in my car with Android Auto: what it does, what you need, what it costs, the steps, the tricks and the prompt to build yours. Part 4 of 5.">
 <meta property="og:title" content="Jarvis in my car: the Avan + Android Auto guide">
-<meta property="og:description" content="Your own AI assistant on your car screen: the drive brief, ask anything, run the house, heating before you get home. Part 4 of 5.">
+<meta property="og:description" content="Your own AI assistant on your car screen and driver's display: the drive brief, ask anything, run the house, heating before you get home. Part 4 of 5.">
 <meta property="og:image" content="https://dilgrover.github.io/assets/car-og.jpg">
 <link rel="icon" href="../assets/avan-orb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +105,7 @@ pre code{color:inherit;font-size:inherit}
 <h1>Jarvis in <span>my car</span></h1>
 </div>
 
-<p class="lede">My AI assistant, Avan, comes with me now. It opens on the car's screen through <b>Android Auto</b>, briefs me before I pull off, answers through the car speakers, runs the house from the driver's seat and offers the heating before I get home. Same assistant as at home, same rules.</p>
+<p class="lede">My AI assistant, Avan, comes with me now. It opens on the car's screen through <b>Android Auto</b>, briefs me before I pull off, answers through the car speakers, runs the house from the driver's seat, puts its own card on the <b>driver's display</b> behind the wheel and offers the heating before I get home. Same assistant as at home, same rules.</p>
 
 <ul class="jump">
 <li><a href="#does">What it does</a></li>
@@ -114,15 +114,17 @@ pre code{color:inherit;font-size:inherit}
 <li><a href="#cost">Costs</a></li>
 <li><a href="#how">How it fits</a></li>
 <li><a href="#steps">The steps</a></li>
-<li><a href="#tricks">5 tricks</a></li>
+<li><a href="#tricks">7 tricks</a></li>
 <li><a href="#rules">Safety rules</a></li>
 <li><a href="#master">Master prompt</a></li>
 </ul>
 
 <h3 class="group" id="does">WHAT IT DOES</h3>
 <div class="feat">
-<div class="f"><b>Wakes with the car</b><span>Plug in the phone and Avan's screen is there: the orb, the weather at home, the house at a glance.</span></div>
-<div class="f"><b>The drive brief</b><span>A few seconds after it opens: time to home, the weather, what's next on the calendar.</span></div>
+<div class="f"><b>Its own car screen</b><span>Plug in the phone and Avan's command centre is there: the orb in the middle (tap to talk), home and climate on the left, the weather and "Take me home" on the right, the house tiles along the bottom.</span></div>
+<div class="f"><b>On the driver's display</b><span>Avan's own card behind the steering wheel: the time, what's playing, the weather at home, your next event, who's home, and miles and minutes to home.</span></div>
+<div class="f"><b>Range and what's playing</b><span>The car's range under the climate, and the song playing from your phone with its album art. Tap it to pause.</span></div>
+<div class="f"><b>The drive brief</b><span>A few seconds after it opens: the weather, what's next on the calendar, time to home. Just left home? It skips the distance and asks where you're heading. ↻ hears it again.</span></div>
 <div class="f"><b>Ask it anything</b><span>Tap the orb, ask, and it answers through the car speakers in its own voice.</span></div>
 <div class="f"><b>Runs the house</b><span>Lights, heating, curtains: six tiles with their live state, tap to switch.</span></div>
 <div class="f"><b>Heating before you're home</b><span>Heading home and the flat is cold? It asks "Heating on?" Nothing happens without the tap.</span></div>
@@ -130,9 +132,10 @@ pre code{color:inherit;font-size:inherit}
 </div>
 
 <h3 class="group">THE SCREENS</h3>
-<p class="gintro">Real screens from my app in Android Auto, recorded with sample data.</p>
+<p class="gintro">Real screens from my app in Android Auto, recorded with sample data. The driver's display is a photo from my car, with the song and mileage swapped out.</p>
 <div class="shots">
 <figure><img src="../assets/car-home.jpg" alt="Avan's car home screen: greeting, living room, weather at home, range and six tiles" loading="lazy" width="960" height="540"><figcaption>HOME</figcaption></figure>
+<figure><img src="../assets/car-cluster.jpg" alt="The driver's display behind the wheel: what's playing, the time, rain at home, lunch at 12:30, nobody home" loading="lazy" width="1280" height="720"><figcaption>DRIVER'S DISPLAY</figcaption></figure>
 <figure><img src="../assets/car-talk.jpg" alt="The Talk screen: will it rain this weekend, and the answer" loading="lazy" width="960" height="540"><figcaption>ASK AVAN</figcaption></figure>
 <figure><img src="../assets/car-tiles.jpg" alt="Tiles switched on: living room lights, heater and bedroom curtain" loading="lazy" width="960" height="540"><figcaption>THE HOUSE</figcaption></figure>
 <figure><img src="../assets/car-heating.jpg" alt="Nearly home: turn the heating on? Heating on or No thanks" loading="lazy" width="960" height="540"><figcaption>NEARLY HOME</figcaption></figure>
@@ -209,7 +212,7 @@ pre code{color:inherit;font-size:inherit}
 <div class="step">
 <div class="n">STEP 3 · THE CAR SCREEN</div>
 <h2>Add an Android Auto screen</h2>
-<p>Android Auto only lets an app like this use Google's car templates (grids, lists, messages), declared as a <b>home control (IoT)</b> app. Start with one screen: the six tiles and a Home button.</p>
+<p>Start with Google's car templates (grids, lists) as a <b>home control (IoT)</b> app: one screen with the six tiles and a Home button. For your own drawn screen, the orb in the middle and the command centre layout, the app also has to be listed as a <b>navigation app</b>. It never gives turn-by-turn directions; that listing is only what lets it draw.</p>
 </div>
 
 <div class="step">
@@ -253,18 +256,26 @@ pre code{color:inherit;font-size:inherit}
 </div>
 
 <div class="step">
-<div class="n">STEP 10 · TEST PARKED</div>
+<div class="n">STEP 10 · THE DRIVER'S DISPLAY</div>
+<h2>A card behind the wheel</h2>
+<p>A navigation app can also draw on the display behind the steering wheel. Keep it calm: a dark card with the time large, then up to four lines (the song, the weather at home, your next event, the way home), changing every 15 to 30 seconds. Nothing moves and nothing can be touched. Some cars only hand this display to the app that's navigating, so add a "Drive home with Avan" button that makes your app the navigating one, heading home.</p>
+</div>
+
+<div class="step">
+<div class="n">STEP 11 · TEST PARKED</div>
 <h2>Desk first, then the car</h2>
 <p>Test every screen on the Desktop Head Unit at your desk, then in the car with the engine on and the car parked. Read the app's log after your first real drive.</p>
 </div>
 
-<h3 class="group" id="tricks">5 TRICKS I LEARNED THE HARD WAY</h3>
+<h3 class="group" id="tricks">7 TRICKS I LEARNED THE HARD WAY</h3>
 <div class="next">
 <div class="f"><span class="num">1</span><div><b>It opened as a messaging app</b><span>My first build said "No new messages during this drive". Declare the app as home control only, not as a messaging or notification app.</span></div></div>
 <div class="f"><span class="num">2</span><div><b>The car's mic stayed silent</b><span>Recording from the car's mic needs Android Auto's projected-car library in the app. Without it, it quietly records nothing.</span></div></div>
 <div class="f"><span class="num">3</span><div><b>"Take me home" went nowhere</b><span>Android Auto sent the navigate request back to my own app. Open Google Maps from the phone instead (on Android 15, give the app "Open over other apps").</span></div></div>
 <div class="f"><span class="num">4</span><div><b>Build at the desk, not in the car</b><span>Google's Desktop Head Unit is the car screen on your computer, with your phone plugged in. Every screen in my reel was recorded that way.</span></div></div>
 <div class="f"><span class="num">5</span><div><b>A separate copy for filming</b><span>I made a "showcase" copy of the app with sample data and no connection to the house. Real screens, nothing private, and the real app untouched.</span></div></div>
+<div class="f"><span class="num">6</span><div><b>The driver's display stayed grey</b><span>Android Auto only gives that display to the navigation app, and showed a blank panel with a dot until my app said it could draw there too. Tell Android Auto your app supports the cluster, then test it in the real car: the desk tool can't show it.</span></div></div>
+<div class="f"><span class="num">7</span><div><b>Opening my app stopped Google Maps</b><span>Only one navigation app runs at a time, so switching to Avan ended the Maps route. Now, if a route ends within a minute of Avan opening, the app starts it again in Maps on the phone.</span></div></div>
 </div>
 
 <h3 class="group" id="rules">MY SAFETY RULES</h3>
@@ -274,7 +285,8 @@ pre code{color:inherit;font-size:inherit}
 <p><b>3. Ask first.</b> The heating offer needs a tap; a lock or the alarm, if you ever add one, asks "Yes / Cancel".</p>
 <p><b>4. No Home Assistant token on the phone.</b> The server holds it and decides.</p>
 <p><b>5. Careful what it says aloud.</b> The brief only reads what you'd want passengers to hear.</p>
-<p><b>6. Sample data for anything you post.</b></p>
+<p><b>6. A calm driver's display.</b> Nothing moving, nothing to tap, never where you live on screen.</p>
+<p><b>7. Sample data for anything you post.</b></p>
 </div>
 
 <h3 class="group" id="master">THE MASTER PROMPT</h3>
@@ -303,9 +315,11 @@ Before you write any code, interview me. Ask the questions below a few at a time
 - Talk: one question per tap through the car mic and speakers, in my assistant&#x27;s voice?
 - The heating offer near home: how far away, and below which temperature?
 - &quot;Take me home&quot; with Google Maps?
+- My own drawn car screen (orb in the middle), and a card on the driver&#x27;s display behind the wheel (time, song, weather at home, next event, way home)?
 
 Rules while you build:
-- Use Google&#x27;s car templates and declare the app as home control (IoT) only, not messaging.
+- Start with Google&#x27;s car templates as a home control (IoT) app, never messaging. Only if I want my own drawn screen or the driver&#x27;s display card, also list it as a navigation app, with no turn-by-turn directions.
+- The driver&#x27;s display card stays calm: no animation, nothing to tap, no home address.
 - The phone never holds a Home Assistant token: it asks my assistant&#x27;s server, and the server decides. A tap in the car may only switch what&#x27;s on the car&#x27;s screen.
 - Nothing that changes the house without a tap, except what I list as free.
 - Test every screen on the Desktop Head Unit first, then in the car while parked. Never ask me to test while driving.
