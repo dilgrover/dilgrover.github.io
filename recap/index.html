@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make your year-on-a-map reel · Dhiren Grover</title>
+<meta name="description" content="How we turned our 2026 trips into a globe-to-map travel recap reel: the folders, the steps, the full prompt and the music settings.">
+<meta property="og:title" content="Make your year-on-a-map travel reel">
+<meta property="og:description" content="Our 2026 in 15 places on one map. The exact steps and the full prompt to make yours from your camera roll.">
+<meta property="og:image" content="https://dilgrover.github.io/assets/recap-og.jpg">
+<link rel="icon" href="../assets/avan-orb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+body{margin:0}
+/* One phone-first column in the hub's dark + Avan-pink identity. Steps as cards, the master prompt in a copyable block. */
+:root{
+  --bg:#0a0710; --panel:#120c1b; --line:rgba(255,255,255,.09); --fg:#f6f1f8; --muted:rgba(246,241,248,.62);
+  --pink:#ff3d9a; --pink-soft:#ff8cc6; --glow:rgba(255,61,154,.35);
+  --display:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.55;
+  background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,61,154,.16),transparent 60%);background-repeat:no-repeat}
+.wrap{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(28px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.back{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--pink-soft);text-decoration:none;align-self:flex-start}
+.hero{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,61,154,.55);box-shadow:0 0 40px var(--glow);background:var(--panel)}
+.hero img{display:block;width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:top}
+.hero figcaption{position:absolute;inset:auto 0 0 0;padding:70px 20px 18px;background:linear-gradient(to top,rgba(10,7,16,.94),rgba(10,7,16,0))}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--pink-soft)}
+h1{font-weight:800;font-size:clamp(32px,8.6vw,46px);line-height:1.04;letter-spacing:-.03em;margin:8px 0 0;text-wrap:balance}
+h1 span{color:var(--pink)}
+.lede{color:var(--muted);margin:0}
+.lede b{color:var(--fg);font-weight:700}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.jump a{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-decoration:none;color:var(--fg);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,61,154,.6);background:rgba(255,61,154,.08)}
+.jump a:hover{box-shadow:0 0 16px var(--glow)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink-soft);outline-offset:3px}
+.group{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--pink-soft);margin:22px 0 0;scroll-margin-top:16px}
+.gintro{color:var(--muted);font-size:14.5px;margin:-8px 0 0}
+.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.basic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.basic h3{margin:0 0 4px;font-size:16px;font-weight:700}
+.basic p{margin:0;color:var(--muted);font-size:14.5px}
+.basic a,.step a,.tip a{color:var(--pink-soft)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.num{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--pink-soft)}
+h2{margin:0;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:4px}
+.step b{color:var(--fg)}
+code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--fg)}
+.tree{font-family:var(--mono);font-size:12.5px;line-height:1.7;background:#0d0914;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);white-space:pre;overflow-x:auto;margin:0}
+.tip{font-size:14.5px;color:var(--fg)!important;border-left:3px solid var(--pink);padding:1px 0 1px 12px;margin:0}
+.tip b{color:var(--pink-soft)}
+.prompt{background:var(--panel);border:1px solid rgba(255,61,154,.55);border-radius:18px;overflow:hidden;box-shadow:0 0 30px rgba(255,61,154,.18);scroll-margin-top:16px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ph .t{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--pink-soft)}
+.copy{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:#fff;background:var(--pink);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.copy.done{background:#2a1a33;color:var(--pink-soft)}
+.prompt pre{margin:0;padding:14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--fg);max-height:460px;overflow:auto}
+.small{display:flex;flex-direction:column;gap:10px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.mini .q{font-size:14.5px;color:var(--fg)}
+.mini .q span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:2px}
+.mini .copy{flex:none;padding:6px 11px;font-size:11.5px}
+.mix{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted)}
+.row .v{font-weight:700;text-align:right}
+.route{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.route ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:5px;font-size:15px}
+.route li::marker{color:var(--pink);font-family:var(--mono);font-size:12.5px}
+.route li span{color:var(--muted)}
+.note{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);margin:10px 0 0}
+.foot{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-align:center;margin-top:14px}
+.foot a{color:var(--pink-soft);text-decoration:none}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="back" href="../">← All links</a>
+
+  <figure class="hero">
+    <img src="../assets/recap-hero.jpg" alt="A frame from our recap reel: a photo card of us walking by the Eiffel Tower, over a satellite map with a month timeline across the top">
+    <figcaption><div class="kick">2026 · YEAR IN PLACES</div><h1>Make your year-on-a-map <span>reel</span></h1></figcaption>
+  </figure>
+
+  <p class="lede">Our 2026 was 11 countries and 15 places, so we put it all on one map. It starts on a globe in space, flies stop to stop with a plane for flights and a car for road trips, opens our photos at every pin and ends on the year's stats. <b>No editing app and no template:</b> an AI assistant built it in code from our camera roll. Here's exactly how to make yours.</p>
+
+  <ul class="jump">
+    <li><a href="#need">What you need</a></li>
+    <li><a href="#steps">Steps</a></li>
+    <li><a href="#prompt">The prompt</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+
+  <div class="group" id="need">WHAT YOU NEED</div>
+  <div class="basics">
+    <div class="basic"><h3>An AI assistant that can use your files</h3><p>One you can give a folder on your computer to, and that can run code (a desktop app with folder access, or a coding assistant). A chat that only takes a few uploads won't be enough.</p></div>
+    <div class="basic"><h3>Your photos</h3><p>One per night you stayed, per place. Photos of the two of you with the place behind you work best.</p></div>
+    <div class="basic"><h3>A free world image</h3><p>NASA's Blue Marble satellite map, free to use with credit. It makes the zoomed-in map sharp.</p></div>
+    <div class="basic"><h3>About an hour</h3><p>Most of it is picking photos. The render itself takes 5–15 minutes.</p></div>
+  </div>
+
+  <div class="group" id="steps">STEP BY STEP</div>
+
+  <section class="step">
+    <div class="num">STEP 1</div>
+    <h2>Write your trip list</h2>
+    <p>In travel order: the place, the country, the month, how many nights, and whether you <b>flew</b> or <b>drove</b> there. Road trips get their own stops along the way.</p>
+    <pre class="tree">Tenerife, Spain · Feb · 4 nights · flew from London
+New York, USA · Apr · 2 nights · flew
+Miami, USA · Apr · 2 nights · flew
+Key West, USA · Apr · 3 nights · drove
+Dijon, France · Jul · 1 night · drove from London
+…</pre>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 2</div>
+    <h2>Make one folder per stop</h2>
+    <p>Number them in travel order and put <b>one photo per night</b> in each. Each stop's card opens with that many photos, and the pin shows the number of nights.</p>
+    <pre class="tree">Year end reel/
+  01-tenerife/      4 photos
+  02-new-york/      2 photos
+  03-miami/         2 photos
+  04-key-west/      3 photos
+  …
+  world.topo.bathy.200407.3x21600x10800.jpg</pre>
+    <ul>
+      <li>Best shot: <b>both of you, with something recognisable behind you</b>.</li>
+      <li>Portrait photos fit the cards best.</li>
+      <li>Got extra good ones? Add them anyway and ask for a collage (2–4 photos in one card).</li>
+      <li>Drive-through places with no overnight stay: add 1 photo.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 3</div>
+    <h2>Download the NASA world map</h2>
+    <p>Get the July 2004 <b>Blue Marble with topography and bathymetry</b>, the 21600×10800 JPEG (about 26 MB), from <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry" target="_blank" rel="noopener">NASA's Blue Marble page</a>. Put it in the main folder next to your stop folders.</p>
+    <p class="tip"><b>Why:</b> your assistant can download it too, but NASA's site often blocks automated downloads. Saving it yourself takes ten seconds.</p>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 4</div>
+    <h2>Give your assistant the folder and the prompt</h2>
+    <p>Connect the folder, then paste the <a href="#prompt">master prompt</a> below with your trip list at the end. It will look through your photos first and suggest which to use.</p>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 5</div>
+    <h2>Check stills before the full render</h2>
+    <p>Ask for a few still frames (the opener, one card, the Alps or wherever your stops are close together, and the stats). Fix zoom, labels and crops now. It's much faster than re-rendering the video.</p>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 6</div>
+    <h2>Render, then add music in Instagram</h2>
+    <p>Render at 1080×1920 first to check the whole thing, then at 4K (2160×3840) for posting. Leave music out of the file and add it in Instagram (settings below).</p>
+  </section>
+
+  <div class="group" id="prompt">THE MASTER PROMPT</div>
+  <p class="gintro">Copy it, add your trip list at the end, and paste it with your folder connected.</p>
+  <div class="prompt">
+    <div class="ph"><span class="t">YEAR-IN-PLACES REEL</span><button class="copy" data-target="master">Copy prompt</button></div>
+<pre id="master">I want to make a "year in places" travel recap reel, built entirely in code (no video templates or editing apps). Vertical 1080x1920 for checking, 2160x3840 (4K) for the final, 30 fps, about 45 to 60 seconds, no music (I'll add music in Instagram).
+
+MY FILES
+The folder I've connected has one subfolder per stop, numbered in travel order (01-place, 02-place...). Each holds my photos for that stop: one per night we stayed. The main folder also has NASA's Blue Marble image (world.topo.bathy.200407.3x21600x10800.jpg).
+
+BEFORE YOU BUILD
+1. Look through every folder and tell me your plan per stop before editing anything: which photos you'd use, any collages (2 to 4 photos in one card, clean thin gaps, faces never cut off), and anything blurry or repeated you'd leave out.
+2. Suggest a short place label for each card (the exact spot, e.g. "Times Square", "Lago di Braies") and ask me to confirm any you're unsure of.
+3. Apply a light, consistent colour grade so all the photos feel like one set (gentle contrast, lift dark shadows, no heavy filter). Handle HEIC files.
+
+THE REEL
+1. Opening: a 3D globe in space using the NASA image, soft clouds, a thin atmosphere glow, a few stars. Top-left: a small "2026" and the title "Our year in places".
+2. For each stop: the camera glides from the previous stop to the next (zooming out over long distances, so long flights show the globe). Flights: a white plane icon travels along a dotted line (from home where a trip starts there). Road trips: a gold car icon drives along a solid gold line.
+3. When we arrive, a pin drops: a rounded square thumbnail of the stop's first photo with a white border and a small blue badge showing the number of nights.
+4. A dark rounded card then pops out of the pin to the centre: the place name in bold, the country underneath, a "1 / 3" counter, and the stop's photos flipping about every half second with a quick slide. Each photo shows its place label bottom-left with a small pin icon on a soft dark fade. The card then shrinks back into the pin and the pin stays on the map.
+5. The map: the NASA image, crisp thin country borders, country names in spaced capitals and a few nearby city names when zoomed in. Zoom in close enough that nearby stops don't overlap. Add a small "Imagery: NASA Earth Observatory" credit in a bottom corner.
+6. A month timeline across the top (J F M ... D) with a marker that slides along with the trip and shows the current month, e.g. "APR 2026". Months with a trip light up.
+7. Ending: zoom back out to the globe with all the pins. Over the slowly turning globe, put a see-through dark panel (the globe should still show through) with stats that count up: countries, places, flights, road trips and total km (work the km out from the route: flights as great-circle distance, drives as road distance). Then one closing line I'll give you. Fade back to the opening frame so the reel loops.
+
+DESIGN RULES
+- Keep all text inside Instagram's safe area: nothing important in the top 230 px, the bottom 480 px or the right 230 px (at 1080x1920).
+- Smooth, eased motion only: no linear moves, and only the important thing moves at any moment.
+- One clean modern sans-serif font; white text with a soft shadow where it sits on the map.
+- Optional: subtle sound effects (a distant plane, a car passing, a soft pop when a card opens, a light click on each photo flip), kept quiet so music can sit on top.
+
+HOW TO WORK
+Show me a few still frames first (the opener, one card, the busiest map area, the stats). Render the full 1080p version after I approve, then the 4K one. If memory runs out, render in two halves and join them.
+
+MY TRIP LIST (place, country, month, nights, flew or drove):
+[paste your list here]
+
+MY CLOSING LINE:
+[e.g. "Different countries. Same us."]</pre>
+  </div>
+
+  <div class="group">HANDY FOLLOW-UPS</div>
+  <div class="small">
+    <div class="mini"><div class="q"><span>PHOTOS</span>Pick the best photos in each folder. Prefer both of us with the place visible, skip anything blurry or repeated, and make a collage where two or three are equally good.</div><button class="copy" data-text="Pick the best photos in each folder. Prefer both of us with the place visible, skip anything blurry or repeated, and make a collage where two or three are equally good.">Copy</button></div>
+    <div class="mini"><div class="q"><span>CROPS</span>In the collages, don't cut off anyone's face. Put selfies full width along the bottom of the card instead.</div><button class="copy" data-text="In the collages, don't cut off anyone's face. Put selfies full width along the bottom of the card instead.">Copy</button></div>
+    <div class="mini"><div class="q"><span>MAP</span>Zoom in closer where our stops are near each other so the pins don't overlap, and add a few nearby city names for context.</div><button class="copy" data-text="Zoom in closer where our stops are near each other so the pins don't overlap, and add a few nearby city names for context.">Copy</button></div>
+    <div class="mini"><div class="q"><span>ENDING</span>Make the stats panel more see-through so the turning globe shows behind it, and give the numbers a soft shadow so they stay readable.</div><button class="copy" data-text="Make the stats panel more see-through so the turning globe shows behind it, and give the numbers a soft shadow so they stay readable.">Copy</button></div>
+  </div>
+
+  <div class="group" id="music">MUSIC &amp; POSTING</div>
+  <p class="gintro">Add the song in Instagram (or your editing app) so you can use one from its library.</p>
+  <div class="mix">
+    <div class="row"><span class="k">Video's own sound (effects)</span><span class="v">100%</span></div>
+    <div class="row"><span class="k">Music</span><span class="v">40–50%</span></div>
+    <div class="row"><span class="k">Volume ducking</span><span class="v">Off</span></div>
+    <div class="row"><span class="k">Fade in / fade out</span><span class="v">0.5 s / 2 s</span></div>
+    <div class="row"><span class="k">Instagram setting</span><span class="v">Upload at highest quality: on</span></div>
+  </div>
+  <p class="tip"><b>Our song:</b> Djo, "End of Beginning", from the chorus. Keep the video in standard colour (SDR): converting it to HDR only makes the text glare.</p>
+
+  <div class="group" id="tips">TIPS FROM MAKING OURS</div>
+  <div class="basics">
+    <div class="basic"><h3>Photos make it</h3><p>The map is the frame; your photos are the story. A couple shot with a landmark beats any view on its own.</p></div>
+    <div class="basic"><h3>Fewer, better</h3><p>One photo per night kept ours under a minute. Collages let the extra good ones in without making it longer.</p></div>
+    <div class="basic"><h3>Name the spot</h3><p>A small place label on each photo turns the reel into a guide people save.</p></div>
+    <div class="basic"><h3>Say it's AI</h3><p>Mention in your caption that it was built with AI. People respect it, and they'll ask how.</p></div>
+  </div>
+
+  <div class="group">OUR 2026 ROUTE</div>
+  <div class="route">
+    <ol>
+      <li><b>Tenerife</b> <span>· Feb</span></li>
+      <li><b>New York, Miami, Key West</b> <span>· Apr, flights then a drive down the Keys</span></li>
+      <li><b>Alpine road trip</b> <span>· Jul: Dijon, Mont Blanc, St. Moritz, the Dolomites, Innsbruck, Vaduz, Titisee, Luxembourg, Brussels</span></li>
+      <li><b>Rhodes</b> <span>· Sep</span></li>
+      <li><b>Paris</b> <span>· Nov, by car</span></li>
+    </ol>
+    <p class="note">11 countries · 15 places · 7 flights · 3 road trips · about 31,100 km. Map imagery: NASA Earth Observatory.</p>
+  </div>
+
+  <div class="foot">
+    <span>Made one? Tag us, we'd love to see your year.</span>
+    <a href="https://www.instagram.com/dilgrover/" target="_blank" rel="noopener">@dilgrover</a>
+    <a href="https://www.instagram.com/meeeluv/" target="_blank" rel="noopener">@meeeluv</a>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.dataset.text||document.getElementById(b.dataset.target).innerText;
+    var done=function(){var o=b.textContent;b.textContent='Copied ✓';b.classList.add('done');setTimeout(function(){b.textContent=o;b.classList.remove('done')},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+</script>
+</body></html>
